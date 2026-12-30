@@ -1,0 +1,38 @@
+# 注意: /dev/esp32c6_1 から esp32c6_4 まで同時に挿入した機器に合わせる必要がある
+
+services:
+  esp32c6-rust:
+    build: .
+    container_name: esp32c6-rust-testbed
+    tty: true
+    stdin_open: true
+    environment:
+      - CARGO_TERM_COLOR=always
+      - IDF_TOOLS_PATH=/opt/esp
+      - RUSTUP_AUTO_INSTALL=0
+      - EMBUILD_DIR=/workspace/.embuild
+    volumes:
+      - ./firmware:/workspace/firmware
+      - ./scripts:/workspace/scripts
+      - ./logs:/workspace/logs
+      - cargo-target:/workspace/target
+      - rustup-data:/usr/local/rustup
+      - cargo-data:/usr/local/cargo
+      - embuild-cache:/workspace/.embuild
+    devices:
+      - /dev/esp32c6_1:/dev/esp32c6_1
+      - /dev/ttyACM0:/dev/ttyACM0
+#      - /dev/esp32c6_2:/dev/esp32c6_2
+#      - /dev/ttyACM1:/dev/ttyACM1
+#      - /dev/esp32c6_3:/dev/esp32c6_3
+#      - /dev/ttyACM2:/dev/ttyACM2
+#      - /dev/esp32c6_4:/dev/esp32c6_4
+#      - /dev/ttyACM3:/dev/ttyACM3
+    working_dir: /workspace/firmware
+    mem_limit: 4g
+
+volumes:
+  cargo-target:
+  rustup-data:
+  cargo-data:
+  embuild-cache:

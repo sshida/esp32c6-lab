@@ -1,0 +1,7 @@
+.embuild/
+target/
+build/
+logs/
+sdkconfig
+sdkconfig.old
+*.bak
