@@ -23,8 +23,8 @@ const REG_OUTPUT_PORT0: u8 = 0x02;
 const REG_CONFIG_PORT0: u8 = 0x06;
 const RELAY_BIT_MASK: u8 = 0x01;
 
-const ON_MILLIS: u64 = 400;
-const OFF_MILLIS: u64 = 3600;
+const ON_MILLIS: u64 = 300; /* 300msで20回連続で反応があった。solenoidは40℃以上になったが */
+const OFF_MILLIS: u64 = 3700;
 
 fn main() -> Result<()> {
     esp_idf_svc::sys::link_patches();
